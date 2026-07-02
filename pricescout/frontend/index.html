@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PriceScout — Compare prices across every store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">PriceScout</span>
+    </div>
+    <p class="brand-tag">One search. Every store. The real price.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="search-panel" aria-label="Product search">
+    <form id="search-form" autocomplete="off">
+      <div class="field field-query">
+        <label for="query">What are you shopping for?</label>
+        <input id="query" name="query" type="text" placeholder="e.g. boAt Rockerz 450 headphones" required />
+      </div>
+      <div class="field field-location">
+        <label for="location">Deliver to</label>
+        <input id="location" name="location" type="text" placeholder="e.g. Dindigul, Tamil Nadu" />
+      </div>
+      <button type="submit" id="search-btn">Scout prices</button>
+    </form>
+    <p class="source-strip" id="source-strip">Checking: Amazon · Flipkart · Meesho · Myntra · Ajio · Shopsy</p>
+  </section>
+
+  <section id="status-area" aria-live="polite"></section>
+
+  <section id="results-area" hidden>
+
+    <div class="best-deal" id="best-deal"></div>
+
+    <h2 class="spectrum-heading">Price spread across sources</h2>
+    <div class="spectrum" id="spectrum"></div>
+
+    <h2 class="listings-heading">All listings, lowest price first</h2>
+    <div class="listings-grid" id="listings-grid"></div>
+
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>Demo data notice:</strong> this prototype currently generates realistic mock listings per source instead of live scraping, since none of these platforms expose a public price-search API. Swap the adapters in <code>backend/sources/</code> for real data feeds when you're ready. See the README for details.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
